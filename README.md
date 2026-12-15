@@ -26,9 +26,9 @@ Open [http://localhost:8080](http://localhost:8080). Internet access is needed f
 
 ## Validation and limitations
 
-For a manual check, open the menu, add an order with a fictitious name, and confirm that its table row disappears after a refresh. Use `node --check js/data.js` and `node --check js/app.js` to check syntax. The repo has no automated test suite.
+The form requires a customer name with visible characters, a dish from the menu, and a positive whole-number quantity. Menu items and order rows use DOM nodes and [`textContent`](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) so the browser displays customer input as plain text.
 
-**Security follow-up.** The order renderer currently inserts form input through [`innerHTML`](js/app.js), which interprets it as markup. Replace that rendering path with DOM element creation and `textContent` before accepting untrusted input in a public demo. [MDN documents the risk of assigning untrusted strings to innerHTML.](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML)
+To check this in a browser, add an order with the customer name `<strong>Sample</strong>` and verify that the table shows the literal characters. Try submitting a blank name, zero, or a fractional quantity. Refresh to clear the table. Use `node --check js/data.js` and `node --check js/app.js` to check syntax. The repo has no automated test suite.
 
 ## Contributions
 

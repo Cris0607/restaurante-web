@@ -14,11 +14,9 @@ A small academic frontend project that renders a restaurant menu and demonstrate
 
 ## Run locally
 
-Open `index.html` in a browser or serve the folder with Python 3:
+Open `index.html` in a browser or run the following command from the repository root with Python 3.
 
 ```sh
-git clone --branch feature/pedidos-bootstrap https://github.com/Cris0607/restaurante-web.git
-cd restaurante-web
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
